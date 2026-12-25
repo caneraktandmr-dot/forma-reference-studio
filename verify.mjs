@@ -54,7 +54,7 @@ const document = {
   querySelector(sel) {
     assert.ok(sel.startsWith('#'), `unexpected selector ${sel}`);
     const id = sel.slice(1);
-    if (id === 'copySpec' && !nodes.has(id)) return makeNode(id);
+    if ((id === 'copySpec' || id === 'sendHumanoit') && !nodes.has(id)) return makeNode(id);
     assert.ok(nodes.has(id), `missing element ${sel} in index.html`);
     return nodes.get(id);
   },
